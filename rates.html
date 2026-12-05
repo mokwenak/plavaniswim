@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Plavani United Swimming School rates — swim coaching and conditioning training fees for all levels, from Kids Learn to Swim to Elite squad.">
+<title>Rates | Plavani United Swimming School</title>
+<style>
+/* ============ CSS RESET & VARIABLES ============ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --deep-blue:   #06355c;
+  --deep-blue-2: #0a4a7f;
+  --blue:        #1178c2;
+  --light-blue:  #e8f4fb;
+  --aqua:        #00bcd4;
+  --aqua-dark:   #0097a7;
+  --white:       #ffffff;
+  --ink:         #16324a;
+  --muted:       #5b7a93;
+  --card-shadow: 0 6px 24px rgba(6, 53, 92, 0.10);
+  --card-shadow-hover: 0 14px 36px rgba(6, 53, 92, 0.18);
+  --radius: 16px;
+  --font: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+body { font-family: var(--font); color: var(--ink); background: var(--white); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+a { color: var(--blue); text-decoration: none; }
+ul { list-style: none; }
+.container { width: min(1140px, 92%); margin: 0 auto; }
+section { padding: 72px 0; }
+section:nth-of-type(even) { background: var(--light-blue); }
+
+.section-head { text-align: center; max-width: 680px; margin: 0 auto 48px; }
+.section-head .kicker {
+  display: inline-block;
+  font-size: 0.8rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--aqua-dark);
+  background: rgba(0, 188, 212, 0.12);
+  padding: 6px 16px; border-radius: 999px; margin-bottom: 14px;
+}
+.section-head h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); color: var(--deep-blue); line-height: 1.25; }
+.section-head p { color: var(--muted); margin-top: 12px; }
+
+.btn {
+  display: inline-block;
+  padding: 13px 30px;
+  border-radius: 999px;
+  font-weight: 700; font-size: 0.97rem;
+  cursor: pointer; border: 2px solid transparent;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--aqua) 0%, var(--blue) 100%);
+  color: var(--white);
+  box-shadow: 0 8px 22px rgba(0, 188, 212, 0.35);
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0, 188, 212, 0.45); }
+
+/* ============ NAVBAR ============ */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(6, 53, 92, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: box-shadow 0.3s ease, background 0.3s ease;
+}
+.navbar.scrolled { background: rgba(6, 53, 92, 0.98); box-shadow: 0 4px 18px rgba(0,0,0,0.25); }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--white); font-weight: 800; font-size: 1.12rem; letter-spacing: 0.4px; }
+.brand .logo-mark { width: 42px; height: 42px; flex-shrink: 0; border-radius: 12px; background: linear-gradient(135deg, var(--aqua), var(--blue)); display: grid; place-items: center; font-size: 1.3rem; }
+.brand small { display: block; font-size: 0.68rem; font-weight: 500; color: #a8d4ef; letter-spacing: 1.6px; text-transform: uppercase; }
+.nav-links { display: flex; align-items: center; gap: 4px; }
+.nav-links a { color: #d9ecf8; font-weight: 600; font-size: 0.92rem; padding: 9px 13px; border-radius: 8px; transition: background 0.2s ease, color 0.2s ease; }
+.nav-links a:hover, .nav-links a.active { color: var(--white); background: rgba(255,255,255,0.12); }
+.nav-links .nav-cta { background: linear-gradient(135deg, var(--aqua), var(--blue)); color: var(--white); margin-left: 8px; padding: 10px 20px; border-radius: 999px; }
+.nav-links .nav-cta:hover { filter: brightness(1.1); }
+.hamburger { display: none; background: none; border: none; cursor: pointer; width: 44px; height: 44px; flex-direction: column; justify-content: center; align-items: center; gap: 5px; }
+.hamburger span { display: block; width: 24px; height: 3px; border-radius: 2px; background: var(--white); transition: transform 0.3s ease, opacity 0.3s ease; }
+.hamburger.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* ============ PAGE HERO ============ */
+.page-hero {
+  padding: 150px 0 90px;
+  background:
+    radial-gradient(900px 400px at 85% 10%, rgba(0, 188, 212, 0.4), transparent 60%),
+    linear-gradient(145deg, #042642 0%, var(--deep-blue-2) 60%, var(--aqua-dark) 130%);
+  color: var(--white);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.page-hero::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: -2px; height: 70px;
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="%23ffffff" d="M0,48 C240,95 480,0 720,30 C960,60 1200,95 1440,40 L1440,90 L0,90 Z"/></svg>') repeat-x bottom / 100% 100%;
+}
+.page-hero h1 { font-size: clamp(2rem, 4.6vw, 3rem); font-weight: 800; margin-bottom: 14px; }
+.page-hero h1 .accent { background: linear-gradient(90deg, #4dd7e8, #9fe8f3); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.page-hero p { color: #d4e9f7; max-width: 620px; margin: 0 auto; font-size: 1.05rem; }
+.breadcrumb { display: inline-flex; gap: 8px; align-items: center; font-size: 0.85rem; color: #9fd1ec; margin-bottom: 18px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); padding: 7px 18px; border-radius: 999px; }
+.breadcrumb a { color: #d9ecf8; font-weight: 600; }
+.breadcrumb a:hover { color: var(--white); }
+
+/* ============ PRICING ============ */
+.pricing-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; align-items: stretch; }
+.pricing-grid.cols-2 { grid-template-columns: repeat(2, 1fr); max-width: 760px; margin: 0 auto; }
+.price-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 2px solid transparent;
+}
+.price-card:hover { transform: translateY(-7px); box-shadow: var(--card-shadow-hover); }
+.price-card.featured { border-color: var(--aqua); position: relative; }
+.price-card.featured .ribbon {
+  position: absolute; top: 14px; right: -34px;
+  transform: rotate(40deg);
+  background: linear-gradient(135deg, var(--aqua), var(--blue));
+  color: var(--white);
+  font-size: 0.68rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 5px 40px;
+}
+.price-head {
+  background: linear-gradient(135deg, var(--deep-blue), var(--blue));
+  color: var(--white);
+  text-align: center;
+  padding: 26px 18px 22px;
+}
+.price-card.featured .price-head { background: linear-gradient(135deg, var(--blue), var(--aqua)); }
+.price-head h3 { font-size: 0.95rem; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 12px; min-height: 2.4em; display: flex; align-items: center; justify-content: center; }
+.price-head .amount { font-size: 2.5rem; font-weight: 800; line-height: 1; }
+.price-head .amount sup { font-size: 1.1rem; font-weight: 700; vertical-align: super; margin-right: 2px; }
+.price-head .per { font-size: 0.82rem; color: rgba(255,255,255,0.85); margin-top: 6px; }
+.price-body { padding: 22px 22px 26px; display: flex; flex-direction: column; flex-grow: 1; }
+.price-body h4 { font-size: 0.78rem; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--aqua-dark); margin: 14px 0 8px; }
+.price-body h4:first-child { margin-top: 0; }
+.price-body ul { margin: 0; }
+.price-body li { font-size: 0.88rem; color: var(--muted); padding: 4px 0 4px 24px; position: relative; }
+.price-body li::before { content: "✔"; position: absolute; left: 0; top: 4px; color: var(--aqua); font-size: 0.8rem; font-weight: 700; }
+.price-body .level-note {
+  margin-top: 12px;
+  background: var(--light-blue);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.82rem;
+  color: var(--deep-blue-2);
+  font-weight: 600;
+}
+.price-body .cta { margin-top: auto; padding-top: 20px; text-align: center; }
+
+/* ============ PAYMENT DETAILS ============ */
+.payment-wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; max-width: 920px; margin: 0 auto; }
+.payment-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  padding: 32px;
+}
+.payment-card h3 { color: var(--deep-blue); margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+.payment-card table { width: 100%; border-collapse: collapse; }
+.payment-card td { padding: 9px 4px; font-size: 0.92rem; border-bottom: 1px solid #edf4f9; }
+.payment-card td:first-child { color: var(--muted); font-weight: 600; width: 45%; }
+.payment-card td:last-child { color: var(--ink); font-weight: 700; }
+.payment-card p { font-size: 0.92rem; color: var(--muted); }
+.payment-card .note-icon { font-size: 1.6rem; display: block; margin-bottom: 10px; }
+
+/* ============ FOOTER ============ */
+footer { background: linear-gradient(160deg, #052942 0%, var(--deep-blue) 70%); color: #c4ddee; padding: 54px 0 0; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: 36px; padding-bottom: 42px; }
+.footer-grid h4 { color: var(--white); font-size: 1rem; margin-bottom: 16px; }
+.footer-grid p, .footer-grid a, .footer-grid li { font-size: 0.9rem; color: #a9cce2; }
+.footer-grid a:hover { color: var(--white); }
+.footer-grid li { margin-bottom: 9px; }
+.footer-brand { display: flex; align-items: center; gap: 10px; color: var(--white); font-weight: 800; font-size: 1.1rem; margin-bottom: 14px; }
+.footer-brand .logo-mark { width: 40px; height: 40px; border-radius: 11px; background: linear-gradient(135deg, var(--aqua), var(--blue)); display: grid; place-items: center; font-size: 1.2rem; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.12); padding: 20px 0; text-align: center; font-size: 0.84rem; color: #8db4cf; }
+
+/* ============ BACK TO TOP ============ */
+.back-to-top {
+  position: fixed; right: 24px; bottom: 24px; z-index: 1500;
+  width: 52px; height: 52px; border-radius: 50%; border: none; cursor: pointer;
+  background: linear-gradient(135deg, var(--aqua), var(--blue));
+  color: var(--white); font-size: 1.3rem;
+  box-shadow: 0 10px 26px rgba(0,188,212,0.45);
+  opacity: 0; visibility: hidden; transform: translateY(16px);
+  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+  display: grid; place-items: center;
+}
+.back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+
+/* ============ SCROLL REVEAL ============ */
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 1024px) {
+  .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 860px) {
+  .nav-links {
+    position: fixed; top: 72px; left: 0; right: 0;
+    background: rgba(6, 53, 92, 0.98);
+    flex-direction: column; align-items: stretch; gap: 0;
+    padding: 12px 6vw 24px;
+    transform: translateY(-130%);
+    transition: transform 0.35s ease;
+    box-shadow: 0 16px 30px rgba(0,0,0,0.3);
+  }
+  .nav-links.open { transform: translateY(0); }
+  .nav-links a { padding: 14px 10px; border-radius: 10px; font-size: 1rem; }
+  .nav-links .nav-cta { margin: 12px 0 0; text-align: center; }
+  .hamburger { display: flex; }
+  .payment-wrap { grid-template-columns: 1fr; }
+  section { padding: 56px 0; }
+}
+@media (max-width: 560px) {
+  .pricing-grid, .pricing-grid.cols-2 { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar" id="navbar" aria-label="Main navigation">
+  <div class="container nav-inner">
+    <a href="index.html" class="brand">
+      <span class="logo-mark" aria-hidden="true">🏊</span>
+      <span class="brand-text">Plavani United<small>Swimming School</small></span>
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#programmes">Programmes</a>
+      <a href="index.html#coaches">Coaches</a>
+      <a href="index.html#schedule">Schedule</a>
+      <a href="rates.html" class="active">Rates</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="index.html#enrol" class="nav-cta">Enrol Now</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ PAGE HERO ============ -->
+<header class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> Rates</div>
+    <h1>Our <span class="accent">Rates</span></h1>
+    <p>Transparent monthly fees for swim coaching and conditioning training — a level for every swimmer, from first splash to elite squad.</p>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ SWIM COACHING FEES ============ -->
+<section id="swim-fees">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Swim Coaching Fees</span>
+      <h2>Monthly Swim Coaching</h2>
+      <p>All fees are per swimmer, per month. Sign up by email and we'll arrange your free water assessment.</p>
+    </div>
+    <div class="pricing-grid">
+
+      <article class="price-card reveal">
+        <div class="price-head">
+          <h3>Kids Learn to Swim</h3>
+          <div class="amount"><sup>R</sup>1000</div>
+          <div class="per">per month</div>
+        </div>
+        <div class="price-body">
+          <h4>Swim coaching details</h4>
+          <ul>
+            <li>Develop swimmer to be water safe</li>
+            <li>Personalised one-on-one swim sessions with each swimmer</li>
+            <li>Swim coach present in the water while coaching</li>
+          </ul>
+          <h4>Sessions</h4>
+          <ul>
+            <li>Swim 1 session per week</li>
+            <li>30 min per session</li>
+          </ul>
+          <div class="cta"><a class="btn btn-primary" href="mailto:info@plavunited.co.za?subject=Kids%20Learn%20to%20Swim%20sign-up">Sign Up!</a></div>
+        </div>
+      </article>
+
+      <article class="price-card reveal">
+        <div class="price-head">
+          <h3>Beginners</h3>
+          <div class="amount"><sup>R</sup>750</div>
+          <div class="per">per month</div>
+        </div>
+        <div class="price-body">
+          <h4>Swim coaching details</h4>
+          <ul>
+            <li>Basic swim coaching</li>
+            <li>Technique correction and development of all 4 swimming strokes</li>
+          </ul>
+          <h4>Sessions</h4>
+          <ul>
+            <li>3 sessions per week</li>
+            <li>30 min per session</li>
+          </ul>
+          <div class="cta"><a class="btn btn-primary" href="mailto:info@plavunited.co.za?subject=Beginners%20sign-up">Sign Up!</a></div>
+        </div>
+      </article>
+
+      <article class="price-card reveal">
+        <div class="price-head">
+          <h3>Advance / Intermediate</h3>
+          <div class="amount"><sup>R</sup>750</div>
+          <div class="per">per month</div>
+        </div>
+        <div class="price-body">
+          <h4>Advance coaching</h4>
+          <ul>
+            <li>Performance swim coaching and preparation for galas (level 1 and 2)</li>
+            <li>Triathlon and open water swim coaching</li>
+            <li>Technique correction and development of all 4 strokes</li>
+            <li>Swim 4–5 sessions per week · 1 hour per session</li>
+          </ul>
+          <h4>Intermediate coaching</h4>
+          <ul>
+            <li>Swim coaching in preparation from beginner to advance level</li>
+            <li>Technique correction and development of all 4 strokes</li>
+            <li>Swim 3–4 sessions per week · 45–60 min per session</li>
+          </ul>
+          <div class="cta"><a class="btn btn-primary" href="mailto:info@plavunited.co.za?subject=Advance%20%2F%20Intermediate%20sign-up">Sign Up!</a></div>
+        </div>
+      </article>
+
+      <article class="price-card featured reveal">
+        <span class="ribbon">Top Squad</span>
+        <div class="price-head">
+          <h3>Elite</h3>
+          <div class="amount"><sup>R</sup>1050</div>
+          <div class="per">per month</div>
+        </div>
+        <div class="price-body">
+          <h4>Swim coaching details</h4>
+          <ul>
+            <li>High performance swim coaching and preparation for galas (level 2, 3, National, International)</li>
+            <li>High performance open water and triathlon swim coaching</li>
+            <li>Video analysis and high-end stroke correction and streamlining</li>
+            <li>Technique development</li>
+          </ul>
+          <h4>Sessions</h4>
+          <ul>
+            <li>Swim 5–6 sessions per week</li>
+            <li>2 hours per session</li>
+          </ul>
+          <div class="cta"><a class="btn btn-primary" href="mailto:info@plavunited.co.za?subject=Elite%20sign-up">Sign Up!</a></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONDITIONING TRAINING FEES ============ -->
+<section id="conditioning-fees">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Conditioning Training Fees</span>
+      <h2>Strength &amp; Conditioning</h2>
+      <p>Dry-land conditioning designed to increase strength and enhance swimming performance.</p>
+    </div>
+    <div class="pricing-grid cols-2">
+
+      <article class="price-card reveal">
+        <div class="price-head">
+          <h3>Group Sessions · Advance Conditioning</h3>
+          <div class="amount"><sup>R</sup>250</div>
+          <div class="per">per month</div>
+        </div>
+        <div class="price-body">
+          <h4>Conditioning details</h4>
+          <ul>
+            <li>Personalised group conditioning sessions designed to increase strength and enhance swimming performance</li>
+          </ul>
+          <h4>Sessions</h4>
+          <ul>
+            <li>1 group session per week</li>
+          </ul>
+          <div class="level-note">🏷️ For elite and advance swimmers under 14 years of age</div>
+          <div class="cta"><a class="btn btn-primary" href="mailto:info@plavunited.co.za?subject=Group%20Conditioning%20sign-up">Sign Up!</a></div>
+        </div>
+      </article>
+
+      <article class="price-card reveal">
+        <div class="price-head">
+          <h3>Senior Sessions · Elite Conditioning</h3>
+          <div class="amount"><sup>R</sup>350</div>
+          <div class="per">per month</div>
+        </div>
+        <div class="price-body">
+          <h4>Conditioning details</h4>
+          <ul>
+            <li>Personalised gym programs and group conditioning sessions designed to increase strength and enhance swimming performance</li>
+          </ul>
+          <h4>Sessions</h4>
+          <ul>
+            <li>1 group session per week</li>
+            <li>1–2 gym sessions per week</li>
+          </ul>
+          <div class="level-note">🏷️ For elite swimmers 14 years and older</div>
+          <div class="cta"><a class="btn btn-primary" href="mailto:info@plavunited.co.za?subject=Senior%20Conditioning%20sign-up">Sign Up!</a></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAYMENT DETAILS ============ -->
+<section id="payment">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Payment Details</span>
+      <h2>How to Pay</h2>
+    </div>
+    <div class="payment-wrap">
+      <div class="payment-card reveal">
+        <h3>🏦 Banking Details</h3>
+        <table>
+          <tr><td>Bank</td><td>Nedbank Limited</td></tr>
+          <tr><td>Account Name</td><td>Michelle Vlasak</td></tr>
+          <tr><td>Account Number</td><td>1055050981</td></tr>
+          <tr><td>Branch Code</td><td>169745</td></tr>
+          <tr><td>Branch Name</td><td>Menlyn Maine</td></tr>
+        </table>
+      </div>
+      <div class="payment-card reveal">
+        <span class="note-icon" aria-hidden="true">💬</span>
+        <h3>Questions About Rates?</h3>
+        <p>For any other coaching or related queries, please feel free to contact any of our coaches, or email Annerie Kruger at <a href="mailto:annerie@plavunited.co.za">annerie@plavunited.co.za</a>.</p>
+        <p style="margin-top:14px;">New swimmers always receive a <strong>free 10–15 minute water assessment</strong> before placement — <a href="index.html#enrol">enrol here</a> to get started.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <span class="logo-mark" aria-hidden="true">🏊</span>
+          <span>Plavani United<br><small style="font-size:0.65rem;font-weight:500;color:#8db4cf;letter-spacing:1.4px;text-transform:uppercase;">Swimming School</small></span>
+        </div>
+        <p>Helping every swimmer reach their full potential — from first splash to national champion.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#programmes">Programmes</a></li>
+          <li><a href="index.html#schedule">Schedule</a></li>
+          <li><a href="rates.html">Rates</a></li>
+          <li><a href="index.html#enrol">Enrol Now</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>📞 <a href="tel:+27715776726">071 577 6726</a></li>
+          <li>✉️ <a href="mailto:info@plavunited.co.za">info@plavunited.co.za</a></li>
+          <li>✉️ <a href="mailto:annerie@plavunited.co.za">annerie@plavunited.co.za</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year"></span> Plavani United Swimming School. All rights reserved. · Learn to Swim. Build Confidence. Become a Champion.
+    </div>
+  </div>
+</footer>
+
+<!-- ============ BACK TO TOP ============ -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+<script>
+(function () {
+  "use strict";
+  const $ = (sel, ctx) => (ctx || document).querySelector(sel);
+  const $$ = (sel, ctx) => Array.from((ctx || document).querySelectorAll(sel));
+
+  $("#year").textContent = new Date().getFullYear();
+
+  /* Navbar scrolled state + hamburger */
+  const navbar = $("#navbar");
+  const hamburger = $("#hamburger");
+  const navLinks = $("#navLinks");
+  window.addEventListener("scroll", () => {
+    navbar.classList.toggle("scrolled", window.scrollY > 40);
+  }, { passive: true });
+  hamburger.addEventListener("click", () => {
+    const open = navLinks.classList.toggle("open");
+    hamburger.classList.toggle("open", open);
+    hamburger.setAttribute("aria-expanded", String(open));
+  });
+  navLinks.addEventListener("click", (e) => {
+    if (e.target.closest("a")) {
+      navLinks.classList.remove("open");
+      hamburger.classList.remove("open");
+      hamburger.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  /* Back to top */
+  const backToTop = $("#backToTop");
+  window.addEventListener("scroll", () => {
+    backToTop.classList.toggle("visible", window.scrollY > 500);
+  }, { passive: true });
+  backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+  /* Scroll reveal (IntersectionObserver + rect-based fallback) */
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  $$(".reveal").forEach(el => revealObserver.observe(el));
+
+  // Fallback for environments where IO callbacks are delayed/throttled
+  function revealInView() {
+    $$(".reveal:not(.in)").forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight - 40 && r.bottom > 0) el.classList.add("in");
+    });
+  }
+  window.addEventListener("scroll", revealInView, { passive: true });
+  window.addEventListener("load", revealInView);
+})();
+</script>
+</body>
+</html>

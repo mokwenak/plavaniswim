@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Plavani United Swimming School — Learn to swim, build confidence and become a champion. Professional swim coaching in South Africa for all ages and levels.">
+<title>Plavani United Swimming School | Learn to Swim. Build Confidence. Become a Champion.</title>
+<style>
+/* ============ CSS RESET & VARIABLES ============ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --deep-blue:   #06355c;
+  --deep-blue-2: #0a4a7f;
+  --blue:        #1178c2;
+  --light-blue:  #e8f4fb;
+  --aqua:        #00bcd4;
+  --aqua-dark:   #0097a7;
+  --white:       #ffffff;
+  --ink:         #16324a;
+  --muted:       #5b7a93;
+  --card-shadow: 0 6px 24px rgba(6, 53, 92, 0.10);
+  --card-shadow-hover: 0 14px 36px rgba(6, 53, 92, 0.18);
+  --radius: 16px;
+  --font: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--white);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+a { color: var(--blue); text-decoration: none; }
+ul { list-style: none; }
+
+.container { width: min(1140px, 92%); margin: 0 auto; }
+
+section { padding: 84px 0; }
+section:nth-of-type(even) { background: var(--light-blue); }
+
+.section-head { text-align: center; max-width: 680px; margin: 0 auto 48px; }
+.section-head .kicker {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--aqua-dark);
+  background: rgba(0, 188, 212, 0.12);
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+.section-head h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); color: var(--deep-blue); line-height: 1.25; }
+.section-head p { color: var(--muted); margin-top: 12px; }
+
+/* ============ BUTTONS ============ */
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--aqua) 0%, var(--blue) 100%);
+  color: var(--white);
+  box-shadow: 0 8px 22px rgba(0, 188, 212, 0.35);
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0, 188, 212, 0.45); }
+.btn-outline { background: transparent; color: var(--white); border-color: rgba(255,255,255,0.75); }
+.btn-outline:hover { background: rgba(255,255,255,0.14); transform: translateY(-3px); }
+
+/* ============ NAVBAR ============ */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: rgba(6, 53, 92, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: box-shadow 0.3s ease, background 0.3s ease;
+}
+.navbar.scrolled { background: rgba(6, 53, 92, 0.98); box-shadow: 0 4px 18px rgba(0,0,0,0.25); }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--white); font-weight: 800; font-size: 1.12rem; letter-spacing: 0.4px; }
+.brand .logo-mark {
+  width: 42px; height: 42px; flex-shrink: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--aqua), var(--blue));
+  display: grid; place-items: center;
+  font-size: 1.3rem;
+}
+.brand small { display: block; font-size: 0.68rem; font-weight: 500; color: #a8d4ef; letter-spacing: 1.6px; text-transform: uppercase; }
+
+.nav-links { display: flex; align-items: center; gap: 4px; }
+.nav-links a {
+  color: #d9ecf8;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 9px 13px;
+  border-radius: 8px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--white); background: rgba(255,255,255,0.12); }
+.nav-links .nav-cta {
+  background: linear-gradient(135deg, var(--aqua), var(--blue));
+  color: var(--white);
+  margin-left: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+}
+.nav-links .nav-cta:hover { filter: brightness(1.1); }
+
+.hamburger {
+  display: none;
+  background: none; border: none; cursor: pointer;
+  width: 44px; height: 44px;
+  flex-direction: column; justify-content: center; align-items: center; gap: 5px;
+}
+.hamburger span { display: block; width: 24px; height: 3px; border-radius: 2px; background: var(--white); transition: transform 0.3s ease, opacity 0.3s ease; }
+.hamburger.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* ============ HERO ============ */
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  padding: 140px 0 110px;
+  background:
+    linear-gradient(145deg, rgba(4, 38, 66, 0.92) 0%, rgba(9, 74, 127, 0.82) 55%, rgba(0, 151, 167, 0.72) 100%),
+    radial-gradient(1100px 500px at 85% 15%, rgba(0, 188, 212, 0.45), transparent 60%),
+    url('images/slider4.jpg') center 35% / cover no-repeat,
+    linear-gradient(180deg, #06355c, #0a4a7f);
+  color: var(--white);
+  overflow: hidden;
+}
+.hero::after { /* decorative wave at the bottom */
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: -2px; height: 90px;
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="%23ffffff" d="M0,48 C240,95 480,0 720,30 C960,60 1200,95 1440,40 L1440,90 L0,90 Z"/></svg>') repeat-x bottom / 100% 100%;
+}
+.hero-inner { position: relative; z-index: 2; max-width: 780px; }
+.hero .eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.82rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  color: #9fe8f3;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.22);
+  padding: 8px 18px; border-radius: 999px; margin-bottom: 22px;
+}
+.hero h1 { font-size: clamp(2.1rem, 5.4vw, 3.6rem); line-height: 1.15; font-weight: 800; margin-bottom: 20px; }
+.hero h1 .accent { background: linear-gradient(90deg, #4dd7e8, #9fe8f3); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p.lead { font-size: clamp(1rem, 2vw, 1.18rem); color: #d4e9f7; max-width: 620px; margin-bottom: 34px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 16px; }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 36px; margin-top: 54px; }
+.hero-stats .stat strong { display: block; font-size: 1.7rem; font-weight: 800; color: #7fe3f0; }
+.hero-stats .stat span { font-size: 0.85rem; color: #bcd9ee; }
+
+/* floating bubbles */
+.bubble {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.35), rgba(255,255,255,0.05));
+  animation: floatUp linear infinite;
+  z-index: 1; pointer-events: none;
+}
+@keyframes floatUp {
+  0%   { transform: translateY(0) scale(1);   opacity: 0; }
+  10%  { opacity: 0.7; }
+  90%  { opacity: 0.5; }
+  100% { transform: translateY(-110vh) scale(1.25); opacity: 0; }
+}
+
+/* ============ ABOUT ============ */
+.about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+.about-media { position: relative; }
+.about-media .photo {
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  object-fit: cover;
+}
+.about-media .heritage-logo { margin-top: 34px; max-width: 320px; }
+.about-media .badge-card {
+  position: absolute; bottom: -22px; right: -14px;
+  background: var(--white);
+  border-radius: 14px;
+  box-shadow: var(--card-shadow);
+  padding: 16px 22px;
+  display: flex; align-items: center; gap: 12px;
+}
+.about-media .badge-card .num { font-size: 1.6rem; font-weight: 800; color: var(--blue); }
+.about-media .badge-card .lbl { font-size: 0.8rem; color: var(--muted); line-height: 1.3; }
+.about-copy h3 { color: var(--deep-blue); font-size: 1.15rem; margin: 22px 0 6px; display: flex; align-items: center; gap: 8px; }
+.about-copy h3 .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--aqua); flex-shrink: 0; }
+.about-copy p { color: var(--muted); }
+.values-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.values-row span {
+  background: var(--white);
+  border: 1.5px solid rgba(17, 120, 194, 0.25);
+  color: var(--deep-blue-2);
+  font-size: 0.85rem; font-weight: 600;
+  padding: 7px 16px; border-radius: 999px;
+}
+
+/* ============ CARDS (programmes / why us) ============ */
+.card-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex; flex-direction: column;
+}
+.card:hover { transform: translateY(-7px); box-shadow: var(--card-shadow-hover); }
+.card .icon {
+  width: 56px; height: 56px;
+  border-radius: 14px;
+  display: grid; place-items: center;
+  font-size: 1.6rem;
+  background: linear-gradient(135deg, rgba(0,188,212,0.16), rgba(17,120,194,0.16));
+  margin-bottom: 16px;
+}
+.card h3 { font-size: 1.08rem; color: var(--deep-blue); margin-bottom: 8px; }
+.card p { font-size: 0.92rem; color: var(--muted); flex-grow: 1; }
+.card .tag { margin-top: 14px; font-size: 0.78rem; font-weight: 700; color: var(--aqua-dark); letter-spacing: 0.6px; text-transform: uppercase; }
+
+/* ============ COACHES ============ */
+.coach-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.coach-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.coach-card:hover { transform: translateY(-7px); box-shadow: var(--card-shadow-hover); }
+.coach-photo { aspect-ratio: 6 / 5; width: 100%; object-fit: cover; object-position: top center; }
+.coach-body { padding: 20px 20px 24px; }
+.coach-body h3 { color: var(--deep-blue); font-size: 1.05rem; }
+.coach-body .role { color: var(--aqua-dark); font-weight: 700; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; }
+.coach-body .quals { font-size: 0.8rem; color: var(--blue); font-weight: 600; margin-bottom: 8px; }
+.coach-body p { font-size: 0.88rem; color: var(--muted); }
+
+/* ============ SCHEDULE ============ */
+.table-wrap {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  overflow-x: auto;
+}
+table.schedule { width: 100%; border-collapse: collapse; min-width: 640px; }
+table.schedule th, table.schedule td { padding: 15px 18px; text-align: left; font-size: 0.93rem; }
+table.schedule thead th {
+  background: linear-gradient(135deg, var(--deep-blue), var(--blue));
+  color: var(--white);
+  font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;
+  position: sticky; top: 0;
+}
+table.schedule tbody tr { border-bottom: 1px solid #edf4f9; transition: background 0.2s ease; }
+table.schedule tbody tr:hover { background: var(--light-blue); }
+table.schedule td .pill {
+  display: inline-block; font-size: 0.75rem; font-weight: 700;
+  background: rgba(0,188,212,0.14); color: var(--aqua-dark);
+  padding: 4px 12px; border-radius: 999px;
+}
+.schedule-note { text-align: center; color: var(--muted); font-size: 0.88rem; margin-top: 18px; }
+
+/* ============ SEARCH ============ */
+.search-box { max-width: 720px; margin: 0 auto; position: relative; }
+.search-box input {
+  width: 100%;
+  padding: 18px 56px 18px 26px;
+  font-size: 1.05rem;
+  font-family: var(--font);
+  border: 2px solid rgba(17,120,194,0.3);
+  border-radius: 999px;
+  outline: none;
+  background: var(--white);
+  box-shadow: var(--card-shadow);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.search-box input:focus { border-color: var(--aqua); box-shadow: 0 8px 30px rgba(0,188,212,0.25); }
+.search-box .search-icon { position: absolute; right: 22px; top: 50%; transform: translateY(-50%); font-size: 1.25rem; color: var(--blue); pointer-events: none; }
+.search-results { max-width: 720px; margin: 26px auto 0; display: grid; gap: 14px; }
+.result-item {
+  background: var(--white);
+  border-left: 4px solid var(--aqua);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  padding: 16px 20px;
+  animation: fadeSlideIn 0.35s ease both;
+}
+.result-item .r-type { font-size: 0.72rem; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--aqua-dark); }
+.result-item h4 { color: var(--deep-blue); margin: 3px 0 4px; font-size: 1rem; }
+.result-item p { font-size: 0.88rem; color: var(--muted); }
+.result-item a { font-size: 0.85rem; font-weight: 700; }
+.result-item mark { background: rgba(0,188,212,0.3); color: inherit; border-radius: 3px; padding: 0 2px; }
+.no-results {
+  text-align: center;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  padding: 36px 24px;
+  color: var(--muted);
+  animation: fadeSlideIn 0.35s ease both;
+}
+.no-results .emoji { font-size: 2.2rem; display: block; margin-bottom: 10px; }
+@keyframes fadeSlideIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ============ GALLERY ============ */
+.gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.gallery-item {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: var(--card-shadow);
+  aspect-ratio: 1 / 1;
+  border: none; padding: 0; background: none;
+}
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease; }
+.gallery-item:hover img { transform: scale(1.08); }
+.gallery-item .overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(6,53,92,0.85) 0%, transparent 55%);
+  display: flex; align-items: flex-end;
+  padding: 16px;
+  color: var(--white); font-weight: 700; font-size: 0.9rem;
+  opacity: 0; transition: opacity 0.3s ease;
+}
+.gallery-item:hover .overlay, .gallery-item:focus-visible .overlay { opacity: 1; }
+
+/* lightbox */
+.lightbox {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(3, 25, 44, 0.92);
+  display: none;
+  align-items: center; justify-content: center;
+  padding: 24px;
+}
+.lightbox.open { display: flex; animation: fadeSlideIn 0.25s ease; }
+.lightbox figure { max-width: min(880px, 94vw); text-align: center; }
+.lightbox img { max-width: 100%; max-height: 76vh; border-radius: var(--radius); box-shadow: 0 20px 60px rgba(0,0,0,0.5); margin: 0 auto; }
+.lightbox figcaption { color: #cfe7f7; margin-top: 14px; font-size: 1rem; }
+.lightbox .lb-btn {
+  position: absolute;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: var(--white);
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: grid; place-items: center;
+  transition: background 0.2s ease;
+}
+.lightbox .lb-btn:hover { background: rgba(255,255,255,0.28); }
+.lb-close { top: 22px; right: 22px; }
+.lb-prev { left: 18px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 18px; top: 50%; transform: translateY(-50%); }
+
+/* ============ ENROLMENT FORM ============ */
+.form-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  padding: 42px;
+  max-width: 880px;
+  margin: 0 auto;
+}
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.form-field { display: flex; flex-direction: column; }
+.form-field.full { grid-column: 1 / -1; }
+.form-field label { font-weight: 700; font-size: 0.88rem; color: var(--deep-blue); margin-bottom: 7px; }
+.form-field label .req { color: #e53935; }
+.form-field input, .form-field select, .form-field textarea {
+  font-family: var(--font);
+  font-size: 0.97rem;
+  padding: 13px 16px;
+  border: 1.5px solid #cddfeb;
+  border-radius: 10px;
+  background: #fbfdfe;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  color: var(--ink);
+}
+.form-field textarea { resize: vertical; min-height: 110px; }
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+  border-color: var(--aqua);
+  box-shadow: 0 0 0 4px rgba(0,188,212,0.15);
+}
+.form-field input.invalid, .form-field select.invalid, .form-field textarea.invalid { border-color: #e53935; background: #fff7f7; }
+.field-error { color: #e53935; font-size: 0.8rem; margin-top: 5px; min-height: 1em; }
+.form-actions { margin-top: 28px; text-align: center; }
+.form-confirm {
+  display: none;
+  text-align: center;
+  background: linear-gradient(135deg, rgba(0,188,212,0.12), rgba(17,120,194,0.1));
+  border: 2px solid rgba(0,188,212,0.5);
+  border-radius: var(--radius);
+  padding: 36px 28px;
+  margin-top: 26px;
+  animation: fadeSlideIn 0.4s ease;
+}
+.form-confirm.show { display: block; }
+.form-confirm .big { font-size: 2.6rem; display: block; margin-bottom: 10px; }
+.form-confirm h3 { color: var(--deep-blue); margin-bottom: 8px; }
+.form-confirm p { color: var(--muted); font-size: 0.95rem; }
+
+/* ============ CONTACT ============ */
+.contact-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.contact-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  padding: 28px 24px;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+.contact-card:hover { transform: translateY(-6px); }
+.contact-card .icon { font-size: 1.9rem; margin-bottom: 10px; display: block; }
+.contact-card h3 { color: var(--deep-blue); font-size: 1rem; margin-bottom: 6px; }
+.contact-card p { font-size: 0.9rem; color: var(--muted); }
+.social-row { display: flex; justify-content: center; gap: 14px; margin-top: 38px; }
+.social-row a {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: var(--card-shadow);
+  display: grid; place-items: center;
+  font-size: 1.25rem;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+.social-row a:hover { transform: translateY(-4px) scale(1.06); background: var(--light-blue); }
+
+/* ============ FAQ ============ */
+.faq-list { max-width: 820px; margin: 0 auto; display: grid; gap: 14px; }
+.faq-item {
+  background: var(--white);
+  border-radius: 14px;
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+.faq-q {
+  width: 100%;
+  background: none; border: none;
+  font-family: var(--font);
+  font-size: 1rem; font-weight: 700;
+  color: var(--deep-blue);
+  text-align: left;
+  padding: 20px 56px 20px 24px;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.2s ease;
+}
+.faq-q:hover { color: var(--blue); }
+.faq-q::after {
+  content: "+";
+  position: absolute; right: 22px; top: 50%;
+  transform: translateY(-50%);
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--light-blue);
+  color: var(--blue);
+  font-size: 1.2rem; font-weight: 700;
+  display: grid; place-items: center;
+  transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+.faq-item.open .faq-q::after { transform: translateY(-50%) rotate(45deg); background: var(--aqua); color: var(--white); }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+.faq-a p { padding: 0 24px 22px; color: var(--muted); font-size: 0.94rem; }
+
+/* ============ FOOTER ============ */
+footer {
+  background: linear-gradient(160deg, #052942 0%, var(--deep-blue) 70%);
+  color: #c4ddee;
+  padding: 64px 0 0;
+}
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 36px; padding-bottom: 46px; }
+.footer-grid h4 { color: var(--white); font-size: 1rem; margin-bottom: 16px; letter-spacing: 0.5px; }
+.footer-grid p, .footer-grid a, .footer-grid li { font-size: 0.9rem; color: #a9cce2; }
+.footer-grid a:hover { color: var(--white); }
+.footer-grid li { margin-bottom: 9px; }
+.footer-brand { display: flex; align-items: center; gap: 10px; color: var(--white); font-weight: 800; font-size: 1.1rem; margin-bottom: 14px; }
+.footer-brand .logo-mark { width: 40px; height: 40px; border-radius: 11px; background: linear-gradient(135deg, var(--aqua), var(--blue)); display: grid; place-items: center; font-size: 1.2rem; }
+.footer-social { display: flex; gap: 10px; margin-top: 16px; }
+.footer-social a {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  display: grid; place-items: center;
+  font-size: 1.05rem;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+.footer-social a:hover { background: var(--aqua); transform: translateY(-3px); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.12);
+  padding: 20px 0;
+  text-align: center;
+  font-size: 0.84rem;
+  color: #8db4cf;
+}
+
+/* ============ BACK TO TOP ============ */
+.back-to-top {
+  position: fixed;
+  right: 24px; bottom: 24px;
+  z-index: 1500;
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--aqua), var(--blue));
+  color: var(--white);
+  font-size: 1.3rem;
+  box-shadow: 0 10px 26px rgba(0,188,212,0.45);
+  opacity: 0; visibility: hidden; transform: translateY(16px);
+  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+  display: grid; place-items: center;
+}
+.back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+.back-to-top:hover { filter: brightness(1.12); }
+
+/* ============ SCROLL REVEAL ============ */
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .bubble { animation: none; display: none; }
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 1024px) {
+  .card-grid, .coach-grid, .contact-grid, .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 860px) {
+  .nav-links {
+    position: fixed;
+    top: 72px; left: 0; right: 0;
+    background: rgba(6, 53, 92, 0.98);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px 6vw 24px;
+    transform: translateY(-130%);
+    transition: transform 0.35s ease;
+    box-shadow: 0 16px 30px rgba(0,0,0,0.3);
+  }
+  .nav-links.open { transform: translateY(0); }
+  .nav-links a { padding: 14px 10px; border-radius: 10px; font-size: 1rem; }
+  .nav-links .nav-cta { margin: 12px 0 0; text-align: center; }
+  .hamburger { display: flex; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-media .badge-card { right: 10px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-card { padding: 30px 22px; }
+  section { padding: 64px 0; }
+}
+
+@media (max-width: 560px) {
+  .card-grid, .coach-grid, .contact-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 22px; }
+  .brand span.brand-text { font-size: 0.95rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar" id="navbar" aria-label="Main navigation">
+  <div class="container nav-inner">
+    <a href="#home" class="brand">
+      <span class="logo-mark" aria-hidden="true">🏊</span>
+      <span class="brand-text">Plavani United<small>Swimming School</small></span>
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#programmes">Programmes</a>
+      <a href="#coaches">Coaches</a>
+      <a href="#schedule">Schedule</a>
+      <a href="rates.html">Rates</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+      <a href="#faq">FAQ</a>
+      <a href="#enrol" class="nav-cta">Enrol Now</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="home">
+  <div class="container hero-inner">
+    <span class="eyebrow">🌊 Plavani United Swimming School</span>
+    <h1>Learn to Swim. Build Confidence. <span class="accent">Become a Champion.</span></h1>
+    <p class="lead">From a child's very first splash to the national podium — our professional coaches guide every swimmer with a personalised, quality-first approach built on international experience in swimming and triathlon.</p>
+    <div class="hero-actions">
+      <a href="#enrol" class="btn btn-primary">Enrol Now</a>
+      <a href="#programmes" class="btn btn-outline">View Programmes</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>8+</strong><span>Programmes for all ages</span></div>
+      <div class="stat"><strong>4</strong><span>Professional coaches</span></div>
+      <div class="stat"><strong>100%</strong><span>Water-safety focused</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">About Us</span>
+      <h2>A Swimming School Built on Passion &amp; Experience</h2>
+      <p>Plavani United Swimming School helps each swimmer reach their full potential — in the water and beyond.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-media reveal">
+        <img class="photo" alt="A Plavani United swimmer focused before a race" loading="lazy" src="images/slider2.jpg">
+        <div class="badge-card">
+          <span class="num">10+</span>
+          <span class="lbl">Years of coaching<br>excellence</span>
+        </div>
+        <img class="heritage-logo" src="images/plavani-logo.png" alt="Original Plavání United Swimming Academy logo" loading="lazy">
+      </div>
+      <div class="about-copy reveal">
+        <h3><span class="dot"></span>Our Background</h3>
+        <p>Founded by former professional swimmers, Plavani United accommodates everyone from first-time beginners to national champions in swimming and triathlon. Our coaching style is based on experience gained competing and coaching professionally in the USA, Europe, Asia and Brazil.</p>
+        <h3><span class="dot"></span>Our Mission</h3>
+        <p>To help every swimmer reach their full potential through efficient, personalised, high-quality coaching — and to become the best swim school in South Africa.</p>
+        <h3><span class="dot"></span>Our Vision</h3>
+        <p>A community where every child and adult is water-safe, confident and able to enjoy swimming for life, with a clear pathway from first lesson to competitive excellence.</p>
+        <h3><span class="dot"></span>Our Values</h3>
+        <div class="values-row">
+          <span>💙 Water Safety First</span>
+          <span>⭐ Quality over Volume</span>
+          <span>🤝 Individual Attention</span>
+          <span>💪 Never Give Up</span>
+          <span>🏅 Excellence</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROGRAMMES ============ -->
+<section id="programmes">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Swimming Programmes</span>
+      <h2>A Programme for Every Swimmer</h2>
+      <p>Whatever your age or ability, there is a lane waiting for you at Plavani United.</p>
+    </div>
+    <div class="card-grid" id="programmeCards">
+      <article class="card reveal">
+        <div class="icon" aria-hidden="true">🐣</div>
+        <h3>Learn to Swim</h3>
+        <p>Gentle water introduction for young children, teaching breath control, floating and water confidence through fun, safe play.</p>
+        <span class="tag">Ages 3–6</span>
+      </article>
+      <article class="card reveal">
+        <div class="icon" aria-hidden="true">🌊</div>
+        <h3>Beginners</h3>
+        <p>First strokes made easy — freestyle and backstroke basics, kicking, breathing and pool safety for new swimmers.</p>
+        <span class="tag">Ages 5–10</span>
+      </article>
+      <article class="card reveal">
+        <div class="icon" aria-hidden="true">🏊</div>
+        <h3>Intermediate Swimming</h3>
+        <p>Refining all four strokes, building endurance and introducing dives, turns and basic training sets.</p>
+        <span class="tag">Ages 8–14</span>
+      </article>
+      <article class="card reveal">
+        <div class="icon" aria-hidden="true">⚡</div>
+        <h3>Advanced Swimming</h3>
+        <p>Technique correction, video analysis and structured training for strong swimmers ready for the next level.</p>
+        <span class="tag">Ages 10–18</span>
+      </article>
+      <article class="card reveal">
+        <div class="icon" aria-hidden="true">🏆</div>
+        <h3>Competitive Swimming</h3>
+        <p>High-performance squad training focused on quality, race preparation and mental toughness — the pathway to national level.</p>
+        <span class="tag">Squad · By assessment</span>
+      </article>
+      <article class="card reveal">
+        <div class="icon" aria-hidden="true">🧑‍🦱</div>
+        <h3>Adult Swimming Lessons</h3>
+        <p>It's never too late. Patient, judgement-free coaching for adults — from first-time swimmers to fitness and open-water goals.</p>
+        <span class="tag">Ages 18+</span>
+      </article>
+      <article class="card reveal">
+        <div class="icon" aria-hidden="true">🎯</div>
+        <h3>Private Lessons</h3>
+        <p>One-on-one sessions with personalised attention, including stroke correction, video analysis and triathlon swim coaching.</p>
+        <span class="tag">All ages</span>
+      </article>
+      <article class="card reveal">
+        <div class="icon" aria-hidden="true">🛟</div>
+        <h3>Water Safety</h3>
+        <p>Essential survival and water-safety skills for children — floating, treading water and safe behaviour around water.</p>
+        <span class="tag">Ages 4–12</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COACHES ============ -->
+<section id="coaches">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Our Coaches</span>
+      <h2>Meet the Team Behind Every Champion</h2>
+      <p>Internationally experienced coaches who have competed and coached at the highest levels.</p>
+    </div>
+    <div class="coach-grid">
+      <article class="coach-card reveal">
+        <img class="coach-photo" alt="Coach Michelle Vlasakova" loading="lazy" src="images/michelle.png">
+        <div class="coach-body">
+          <h3>Michelle Vlasakova</h3>
+          <div class="role">Head Coach</div>
+          <div class="quals">7× Czech National Champion · Former Czech National Team</div>
+          <p>A former professional swimmer whose calm, modern coaching style was shaped by training alongside Olympians and Olympic coaches in Europe and the USA.</p>
+        </div>
+      </article>
+      <article class="coach-card reveal">
+        <img class="coach-photo" alt="Coach Nico Sterk" loading="lazy" src="images/nico.png">
+        <div class="coach-body">
+          <h3>Nico Sterk</h3>
+          <div class="role">Assistant Coach · Triathlon &amp; Open Water</div>
+          <div class="quals">Elite SA Triathlete · Co-owner, SterkSpan Coaching Academy</div>
+          <p>Multi-sport achievements among South Africa's best, with podium finishes locally and internationally — from Ironman events to the Midmar Mile.</p>
+        </div>
+      </article>
+      <article class="coach-card reveal">
+        <img class="coach-photo" alt="Coach Annerie Kruger" loading="lazy" src="images/annerie.png">
+        <div class="coach-body">
+          <h3>Annerie Kruger</h3>
+          <div class="role">Biokinetics &amp; Conditioning Coach</div>
+          <div class="quals">B.Sc. Sport Science (Hons) · B.Sc. Biokinetics</div>
+          <p>Heads strength and conditioning for our competitive swimmers, specialising in shoulder mobility, muscle activation and injury-free performance.</p>
+        </div>
+      </article>
+      <article class="coach-card reveal">
+        <img class="coach-photo" alt="Coach Natasha Fourie" loading="lazy" src="images/natasha.png">
+        <div class="coach-body">
+          <h3>Natasha Fourie</h3>
+          <div class="role">Assistant Coach · Kids Learn to Swim</div>
+          <div class="quals">B-Tech Sports &amp; Exercise Science · Swim SA LTS Coach</div>
+          <p>A former swimmer and active triathlete who heads our learn-to-swim and water-safety groups with energy, patience and passion.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCHEDULE ============ -->
+<section id="schedule">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Training Schedule</span>
+      <h2>Weekly Training Times</h2>
+      <p>Find the session that fits your swimmer's level and your family's week.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table class="schedule" id="scheduleTable">
+        <thead>
+          <tr><th>Programme</th><th>Day</th><th>Start</th><th>End</th><th>Age Group / Level</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Learn to Swim</td><td>Mon &amp; Wed</td><td>14:00</td><td>14:30</td><td><span class="pill">Ages 3–6 · Starters</span></td></tr>
+          <tr><td>Water Safety</td><td>Mon &amp; Wed</td><td>14:30</td><td>15:00</td><td><span class="pill">Ages 4–12 · All levels</span></td></tr>
+          <tr><td>Beginners</td><td>Tue &amp; Thu</td><td>15:00</td><td>15:45</td><td><span class="pill">Ages 5–10 · Level 1</span></td></tr>
+          <tr><td>Intermediate Swimming</td><td>Mon, Wed &amp; Fri</td><td>15:45</td><td>16:45</td><td><span class="pill">Ages 8–14 · Level 2</span></td></tr>
+          <tr><td>Advanced Swimming</td><td>Mon – Fri</td><td>16:45</td><td>18:00</td><td><span class="pill">Ages 10–18 · Level 3</span></td></tr>
+          <tr><td>Competitive Squad</td><td>Mon – Fri</td><td>05:30</td><td>07:00</td><td><span class="pill">Squad · By assessment</span></td></tr>
+          <tr><td>Competitive Squad (PM)</td><td>Mon – Fri</td><td>18:00</td><td>19:30</td><td><span class="pill">Squad · By assessment</span></td></tr>
+          <tr><td>Adult Swimming Lessons</td><td>Tue &amp; Thu</td><td>18:00</td><td>18:45</td><td><span class="pill">Ages 18+ · All levels</span></td></tr>
+          <tr><td>Private Lessons</td><td>By appointment</td><td>07:00</td><td>19:00</td><td><span class="pill">All ages</span></td></tr>
+          <tr><td>Strength &amp; Conditioning</td><td>Sat</td><td>08:00</td><td>09:00</td><td><span class="pill">Under 18 · Squad</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="schedule-note">💡 New swimmers receive a <strong>free 10–15 minute water assessment</strong> to determine the right class. Bring a swimming costume, cap and goggles.</p>
+  </div>
+</section>
+
+<!-- ============ SEARCH ============ -->
+<section id="search">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Find It Fast</span>
+      <h2>Search Our School</h2>
+      <p>Search programmes, coaches, schedules, FAQs and more — results appear instantly.</p>
+    </div>
+    <div class="search-box reveal">
+      <label for="siteSearch" class="sr-only" style="position:absolute;left:-9999px;">Search the website</label>
+      <input type="search" id="siteSearch" placeholder="Try &quot;beginners&quot;, &quot;Michelle&quot;, &quot;squad times&quot;…" autocomplete="off">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+    </div>
+    <div class="search-results" id="searchResults" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Gallery</span>
+      <h2>Life at Plavani United</h2>
+      <p>Lessons, training, competitions and events — click any photo to enlarge.</p>
+    </div>
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- Gallery items injected by JavaScript -->
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY CHOOSE US ============ -->
+<section id="why-us">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Why Choose Us</span>
+      <h2>The Plavani United Difference</h2>
+      <p>What makes families and athletes choose us — and stay for years.</p>
+    </div>
+    <div class="card-grid">
+      <article class="card reveal">
+        <div class="icon" aria-hidden="true">🎓</div>
+        <h3>Qualified Coaches</h3>
+        <p>National champions, elite triathletes and sport scientists — coached by people who have been there.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon" aria-hidden="true">🛡️</div>
+        <h3>Safe Learning Environment</h3>
+        <p>Small groups, vigilant supervision and a water-safety-first culture at every session.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon" aria-hidden="true">🐠</div>
+        <h3>Beginner Friendly</h3>
+        <p>Patient, playful teaching that turns nervous first-timers into confident swimmers.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon" aria-hidden="true">🚀</div>
+        <h3>Competitive Development</h3>
+        <p>A proven pathway from club galas to national level, with video analysis and race preparation.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon" aria-hidden="true">🛟</div>
+        <h3>Water Safety</h3>
+        <p>Every programme builds the survival skills children need around pools, dams and the sea.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon" aria-hidden="true">👁️</div>
+        <h3>Individual Attention</h3>
+        <p>Personalised coaching and feedback — quality training over mindless volume.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon" aria-hidden="true">👨‍👩‍👧‍👦</div>
+        <h3>Children &amp; Adults</h3>
+        <p>Programmes for every member of the family, from toddlers to adult fitness swimmers.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon" aria-hidden="true">🧠</div>
+        <h3>Mental Preparation</h3>
+        <p>We build hard work, focus and a "never give up" mentality alongside physical skill.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ENROLMENT ============ -->
+<section id="enrol">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Enrolment</span>
+      <h2>Join Plavani United Today</h2>
+      <p>Complete the form below and we'll contact you to arrange your free water assessment.</p>
+    </div>
+    <div class="form-card reveal">
+      <form id="enrolForm" novalidate>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="fName">Swimmer's Full Name <span class="req">*</span></label>
+            <input type="text" id="fName" name="fullName" placeholder="e.g. Thandi Nkosi" required>
+            <span class="field-error" id="err-fName"></span>
+          </div>
+          <div class="form-field">
+            <label for="fGuardian">Parent / Guardian Name <span style="color:var(--muted);font-weight:500;">(if under 18)</span></label>
+            <input type="text" id="fGuardian" name="guardian" placeholder="e.g. Mrs. Nkosi">
+            <span class="field-error" id="err-fGuardian"></span>
+          </div>
+          <div class="form-field">
+            <label for="fAge">Swimmer's Age <span class="req">*</span></label>
+            <input type="number" id="fAge" name="age" min="3" max="99" placeholder="e.g. 9" required>
+            <span class="field-error" id="err-fAge"></span>
+          </div>
+          <div class="form-field">
+            <label for="fEmail">Email Address <span class="req">*</span></label>
+            <input type="email" id="fEmail" name="email" placeholder="you@example.com" required>
+            <span class="field-error" id="err-fEmail"></span>
+          </div>
+          <div class="form-field">
+            <label for="fPhone">Phone Number <span class="req">*</span></label>
+            <input type="tel" id="fPhone" name="phone" placeholder="e.g. 071 234 5678" required>
+            <span class="field-error" id="err-fPhone"></span>
+          </div>
+          <div class="form-field">
+            <label for="fProgramme">Programme <span class="req">*</span></label>
+            <select id="fProgramme" name="programme" required>
+              <option value="">— Select a programme —</option>
+              <option>Learn to Swim</option>
+              <option>Beginners</option>
+              <option>Intermediate Swimming</option>
+              <option>Advanced Swimming</option>
+              <option>Competitive Swimming</option>
+              <option>Adult Swimming Lessons</option>
+              <option>Private Lessons</option>
+              <option>Water Safety</option>
+            </select>
+            <span class="field-error" id="err-fProgramme"></span>
+          </div>
+          <div class="form-field">
+            <label for="fExperience">Swimming Experience <span class="req">*</span></label>
+            <select id="fExperience" name="experience" required>
+              <option value="">— Select experience level —</option>
+              <option>None — complete beginner</option>
+              <option>Some — can float / basic strokes</option>
+              <option>Confident — swims all strokes</option>
+              <option>Competitive — has raced before</option>
+            </select>
+            <span class="field-error" id="err-fExperience"></span>
+          </div>
+          <div class="form-field">
+            <label for="fDay">Preferred Training Day <span class="req">*</span></label>
+            <select id="fDay" name="day" required>
+              <option value="">— Select a day —</option>
+              <option>Monday</option>
+              <option>Tuesday</option>
+              <option>Wednesday</option>
+              <option>Thursday</option>
+              <option>Friday</option>
+              <option>Saturday</option>
+              <option>Flexible</option>
+            </select>
+            <span class="field-error" id="err-fDay"></span>
+          </div>
+          <div class="form-field full">
+            <label for="fMessage">Message <span style="color:var(--muted);font-weight:500;">(optional)</span></label>
+            <textarea id="fMessage" name="message" placeholder="Tell us about your swimmer's goals, any medical conditions, or questions you have…"></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Submit Enrolment ✉️</button>
+        </div>
+      </form>
+      <div class="form-confirm" id="formConfirm" role="status">
+        <span class="big">🎉</span>
+        <h3>Thank you — your enrolment request has been received!</h3>
+        <p id="confirmText">We'll be in touch shortly to arrange your free water assessment. We can't wait to see you in the pool!</p>
+        <p style="margin-top:10px;font-size:0.82rem;">(This is a demonstration site — no data has been sent to a server.)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Contact Us</span>
+      <h2>We'd Love to Hear From You</h2>
+      <p>Pop in for a visit, give us a call, or send an email — we're always happy to chat about swimming.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <span class="icon" aria-hidden="true">📍</span>
+        <h3>Physical Address</h3>
+        <p>Plavani United Swimming School<br>123 Poolside Avenue<br>Pretoria, Gauteng<br>South Africa</p>
+      </div>
+      <div class="contact-card reveal">
+        <span class="icon" aria-hidden="true">📞</span>
+        <h3>Phone</h3>
+        <p>Michelle Vlasakova (Head Coach)<br><a href="tel:+27715776726">071 577 6726</a><br><br>Brenda Guthrie (Admin)</p>
+      </div>
+      <div class="contact-card reveal">
+        <span class="icon" aria-hidden="true">✉️</span>
+        <h3>Email</h3>
+        <p><a href="mailto:info@plavunited.co.za">info@plavunited.co.za</a><br><a href="mailto:michelle@plavunited.co.za">michelle@plavunited.co.za</a><br><a href="mailto:brenda@plavunited.co.za">brenda@plavunited.co.za</a></p>
+      </div>
+      <div class="contact-card reveal">
+        <span class="icon" aria-hidden="true">🕒</span>
+        <h3>Operating Hours</h3>
+        <p>Mon – Fri: 05:30 – 19:30<br>Saturday: 08:00 – 12:00<br>Sunday &amp; Public Holidays: Closed</p>
+      </div>
+    </div>
+    <div class="social-row reveal">
+      <a href="https://www.facebook.com/AlcatrazSwimmingClub/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">📘</a>
+      <a href="#contact" aria-label="Instagram placeholder" title="Instagram">📸</a>
+      <a href="#contact" aria-label="X / Twitter placeholder" title="X / Twitter">🐦</a>
+      <a href="#contact" aria-label="YouTube placeholder" title="YouTube">▶️</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">FAQ</span>
+      <h2>Frequently Asked Questions</h2>
+      <p>Quick answers to the questions parents and swimmers ask most.</p>
+    </div>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">What age can children start swimming lessons?</button>
+        <div class="faq-a"><p>Children can join our Learn to Swim programme from around <strong>3 years old</strong>, once they're comfortable being in the water with an instructor. Younger children focus on water confidence and safety through play before progressing to strokes.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">Do beginners need any swimming experience?</button>
+        <div class="faq-a"><p>Not at all! Our Beginners and Learn to Swim programmes are designed for swimmers with <strong>zero experience</strong>. Our coaches are patient and specialise in helping nervous first-timers feel safe and confident in the water.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">What should swimmers bring to lessons?</button>
+        <div class="faq-a"><p>Please bring a <strong>swimming costume, swimming cap and goggles</strong>. A towel and a water bottle are also recommended. For strength and conditioning sessions, comfortable sports clothing and trainers are needed.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">How do I register my child (or myself)?</button>
+        <div class="faq-a"><p>Simply complete the <a href="#enrol">enrolment form</a> on this page or contact us directly. Every new swimmer is invited to a <strong>free 10–15 minute water assessment</strong>, where you'll meet the coaches and we'll recommend the best programme.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">How much do lessons cost?</button>
+        <div class="faq-a"><p>Swim coaching is <strong>R750 per month</strong> (Kids Learn to Swim, Beginners and Advance/Intermediate) and <strong>R1050 per month</strong> for the Elite squad, with conditioning training from R250 per month. See our <a href="rates.html">Rates page</a> for full details, session counts and payment information.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">How are swimmers placed into different levels?</button>
+        <div class="faq-a"><p>Placement is based on the <strong>free water assessment</strong> with one of our coaches. We look at water confidence, stroke technique and fitness, then place each swimmer where they'll progress fastest. Swimmers move up as soon as they're ready — there's no fixed timetable.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <span class="logo-mark" aria-hidden="true">🏊</span>
+          <span>Plavani United<br><small style="font-size:0.65rem;font-weight:500;color:#8db4cf;letter-spacing:1.4px;text-transform:uppercase;">Swimming School</small></span>
+        </div>
+        <p>Helping every swimmer reach their full potential — from first splash to national champion. Quality coaching, water safety and a love of swimming for life.</p>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/AlcatrazSwimmingClub/" target="_blank" rel="noopener" aria-label="Facebook">📘</a>
+          <a href="#contact" aria-label="Instagram placeholder">📸</a>
+          <a href="#contact" aria-label="X / Twitter placeholder">🐦</a>
+          <a href="#contact" aria-label="YouTube placeholder">▶️</a>
+        </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#programmes">Programmes</a></li>
+          <li><a href="#coaches">Coaches</a></li>
+          <li><a href="#schedule">Schedule</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="rates.html">Rates</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#why-us">Why Choose Us</a></li>
+          <li><a href="#enrol">Enrol Now</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>📍 123 Poolside Avenue, Pretoria</li>
+          <li>📞 <a href="tel:+27715776726">071 577 6726</a></li>
+          <li>✉️ <a href="mailto:info@plavunited.co.za">info@plavunited.co.za</a></li>
+          <li>🕒 Mon–Fri 05:30–19:30 · Sat 08:00–12:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year"></span> Plavani United Swimming School. All rights reserved. · Learn to Swim. Build Confidence. Become a Champion.
+    </div>
+  </div>
+</footer>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged gallery image">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Close">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous image">‹</button>
+  <figure>
+    <img id="lbImage" src="" alt="">
+    <figcaption id="lbCaption"></figcaption>
+  </figure>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Next image">›</button>
+</div>
+
+<!-- ============ BACK TO TOP ============ -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ============ HELPERS ============ */
+  const $ = (sel, ctx) => (ctx || document).querySelector(sel);
+  const $$ = (sel, ctx) => Array.from((ctx || document).querySelectorAll(sel));
+
+  /* ============ CURRENT YEAR ============ */
+  $("#year").textContent = new Date().getFullYear();
+
+  /* ============ NAVBAR: scrolled state + hamburger ============ */
+  const navbar = $("#navbar");
+  const hamburger = $("#hamburger");
+  const navLinks = $("#navLinks");
+
+  window.addEventListener("scroll", () => {
+    navbar.classList.toggle("scrolled", window.scrollY > 40);
+  }, { passive: true });
+
+  hamburger.addEventListener("click", () => {
+    const open = navLinks.classList.toggle("open");
+    hamburger.classList.toggle("open", open);
+    hamburger.setAttribute("aria-expanded", String(open));
+  });
+
+  // Close the mobile menu when a link is tapped
+  navLinks.addEventListener("click", (e) => {
+    if (e.target.closest("a")) {
+      navLinks.classList.remove("open");
+      hamburger.classList.remove("open");
+      hamburger.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  /* ============ ACTIVE NAV LINK ON SCROLL ============ */
+  const sectionIds = ["home", "about", "programmes", "coaches", "schedule", "gallery", "contact", "faq"];
+  const navAnchors = $$(".nav-links a").filter(a => sectionIds.includes(a.getAttribute("href").slice(1)));
+  const sectionEls = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
+
+  const sectionSpy = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navAnchors.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id));
+      }
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  sectionEls.forEach(el => sectionSpy.observe(el));
+
+  /* ============ SCROLL REVEAL ANIMATION ============ */
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  $$(".reveal").forEach(el => revealObserver.observe(el));
+
+  // Fallback for environments where IO callbacks are delayed/throttled
+  function revealInView() {
+    $$(".reveal:not(.in)").forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight - 40 && r.bottom > 0) el.classList.add("in");
+    });
+  }
+  window.addEventListener("scroll", revealInView, { passive: true });
+  window.addEventListener("load", revealInView);
+
+  /* ============ HERO BUBBLES ============ */
+  (function makeBubbles() {
+    const hero = $(".hero");
+    for (let i = 0; i < 14; i++) {
+      const b = document.createElement("span");
+      b.className = "bubble";
+      const size = 8 + Math.random() * 34;
+      b.style.width = b.style.height = size + "px";
+      b.style.left = Math.random() * 100 + "%";
+      b.style.bottom = "-60px";
+      b.style.animationDuration = 9 + Math.random() * 14 + "s";
+      b.style.animationDelay = Math.random() * 12 + "s";
+      hero.appendChild(b);
+    }
+  })();
+
+  /* ============ BACK TO TOP ============ */
+  const backToTop = $("#backToTop");
+  window.addEventListener("scroll", () => {
+    backToTop.classList.toggle("visible", window.scrollY > 500);
+  }, { passive: true });
+  backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+  /* ============ GALLERY (real photos from the club) + LIGHTBOX ============ */
+  const galleryData = [
+    { src: "images/gallery_1.png",  large: "images/gallery_1_large.png",  label: "Competitions", caption: "Racing in the South African colours" },
+    { src: "images/gallery_2.png",  large: "images/gallery_2_large.png",  label: "Competitions", caption: "Gala day — ready on the blocks" },
+    { src: "images/gallery_3.png",  large: "images/gallery_3_large.png",  label: "Competitions", caption: "On the podium at the Aquatic Championships" },
+    { src: "images/gallery_4.png",  large: "images/gallery_4_large.png",  label: "Events",       caption: "Smiles between races at the gala" },
+    { src: "images/gallery_5.png",  large: "images/gallery_5_large.png",  label: "Events",       caption: "Prize-giving at a club event" },
+    { src: "images/gallery_6.png",  large: "images/gallery_6_large.png",  label: "Competitions", caption: "Final focus before the race" },
+    { src: "images/gallery_7.png",  large: "images/gallery_7_large.png",  label: "Training",     caption: "Breaststroke training in the club pool" },
+    { src: "images/gallery_8.png",  large: "images/gallery_8_large.png",  label: "Competitions", caption: "Medal winners at the junior gala" },
+    { src: "images/gallery_9.png",  large: "images/gallery_9_large.png",  label: "Training",     caption: "Junior squad breaststroke practice" },
+    { src: "images/gallery_10.png", large: "images/gallery_10_large.png", label: "Events",       caption: "Gold medals and big smiles" },
+    { src: "images/gallery_11.png", large: "images/gallery_11_large.png", label: "Training",     caption: "Open-water swim racing" },
+    { src: "images/gallery_12.png", large: "images/gallery_12_large.png", label: "Events",       caption: "Teammates at the championship gala" },
+    { src: "images/gallery_13.png", large: "images/gallery_13_large.png", label: "Competitions", caption: "Multi-medal winner at our home pool" },
+    { src: "images/gallery_14.png", large: "images/gallery_14_large.png", label: "Training",     caption: "Take your marks — race-start practice" },
+    { src: "images/gallery_15.jpg", large: "images/gallery_15_large.jpg", label: "Competitions", caption: "Racing in the Plavani United colours" },
+    { src: "images/gallery_16.png", large: "images/gallery_16_large.png", label: "Events",       caption: "Competition day at the stadium pool" }
+  ];
+
+  const galleryGrid = $("#galleryGrid");
+  galleryData.forEach((item, i) => {
+    const btn = document.createElement("button");
+    btn.className = "gallery-item reveal";
+    btn.type = "button";
+    btn.setAttribute("aria-label", "Enlarge image: " + item.caption);
+    const img = document.createElement("img");
+    img.src = item.src;
+    img.alt = item.caption;
+    img.loading = "lazy";
+    const overlay = document.createElement("span");
+    overlay.className = "overlay";
+    overlay.textContent = item.label + " — " + item.caption;
+    btn.appendChild(img);
+    btn.appendChild(overlay);
+    btn.addEventListener("click", () => openLightbox(i));
+    galleryGrid.appendChild(btn);
+    revealObserver.observe(btn);
+  });
+
+  const lightbox = $("#lightbox");
+  const lbImage = $("#lbImage");
+  const lbCaption = $("#lbCaption");
+  let lbIndex = 0;
+
+  function openLightbox(i) {
+    lbIndex = i;
+    renderLightbox();
+    lightbox.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeLightbox() {
+    lightbox.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+  function renderLightbox() {
+    const item = galleryData[lbIndex];
+    lbImage.src = item.large;
+    lbImage.alt = item.caption;
+    lbCaption.textContent = item.caption;
+  }
+  function stepLightbox(dir) {
+    lbIndex = (lbIndex + dir + galleryData.length) % galleryData.length;
+    renderLightbox();
+  }
+
+  $("#lbClose").addEventListener("click", closeLightbox);
+  $("#lbPrev").addEventListener("click", () => stepLightbox(-1));
+  $("#lbNext").addEventListener("click", () => stepLightbox(1));
+  lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener("keydown", (e) => {
+    if (!lightbox.classList.contains("open")) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") stepLightbox(-1);
+    if (e.key === "ArrowRight") stepLightbox(1);
+  });
+
+  /* ============ FAQ ACCORDION ============ */
+  $$(".faq-item").forEach(item => {
+    const q = $(".faq-q", item);
+    const a = $(".faq-a", item);
+    q.addEventListener("click", () => {
+      const isOpen = item.classList.contains("open");
+      // Close others for a tidy single-open accordion
+      $$(".faq-item.open").forEach(other => {
+        other.classList.remove("open");
+        $(".faq-q", other).setAttribute("aria-expanded", "false");
+        $(".faq-a", other).style.maxHeight = "0";
+      });
+      if (!isOpen) {
+        item.classList.add("open");
+        q.setAttribute("aria-expanded", "true");
+        a.style.maxHeight = a.scrollHeight + "px";
+      }
+    });
+  });
+
+  /* ============ SEARCH ============ */
+  const searchIndex = [
+    // Programmes
+    { type: "Programme", title: "Learn to Swim", text: "Gentle water introduction for young children ages 3–6, breath control, floating, water confidence, fun safe play.", link: "#programmes" },
+    { type: "Programme", title: "Beginners", text: "First strokes made easy, freestyle and backstroke basics, kicking, breathing, pool safety, ages 5–10, no experience needed.", link: "#programmes" },
+    { type: "Programme", title: "Intermediate Swimming", text: "Refining all four strokes, endurance, dives, turns, basic training sets, ages 8–14.", link: "#programmes" },
+    { type: "Programme", title: "Advanced Swimming", text: "Technique correction, video analysis, structured training for strong swimmers, ages 10–18.", link: "#programmes" },
+    { type: "Programme", title: "Competitive Swimming", text: "High-performance squad training, race preparation, mental toughness, national level pathway, by assessment.", link: "#programmes" },
+    { type: "Programme", title: "Adult Swimming Lessons", text: "Adults 18+, first-time swimmers, fitness, open water goals, patient judgement-free coaching.", link: "#programmes" },
+    { type: "Programme", title: "Private Lessons", text: "One-on-one sessions, personalised attention, stroke correction, video analysis, triathlon swim coaching, all ages.", link: "#programmes" },
+    { type: "Programme", title: "Water Safety", text: "Survival and water safety skills for children, floating, treading water, safe behaviour around water, ages 4–12.", link: "#programmes" },
+    // Coaches
+    { type: "Coach", title: "Michelle Vlasakova — Head Coach", text: "Former professional swimmer, 7 times Czech national champion, freestyle breaststroke, Czech national team, modern coaching style, Europe USA Olympians.", link: "#coaches" },
+    { type: "Coach", title: "Nico Sterk — Assistant Coach, Triathlon & Open Water", text: "Elite South African triathlete, co-owner SterkSpan Coaching Academy, Ironman, Midmar Mile, open water coaching.", link: "#coaches" },
+    { type: "Coach", title: "Annerie Kruger — Biokinetics & Conditioning Coach", text: "BSc Sport Science Honours, BSc Biokinetics, strength and conditioning, shoulder mobility, muscle activation, gym programs.", link: "#coaches" },
+    { type: "Coach", title: "Natasha Fourie — Assistant Coach, Kids Learn to Swim", text: "Former swimmer, triathlete, learn to swim, water safety groups, B-Tech Sports Exercise Science, Swim SA LTS coach.", link: "#coaches" },
+    // Schedule
+    { type: "Schedule", title: "Learn to Swim — Mon & Wed 14:00–14:30", text: "Learn to swim class, Monday Wednesday afternoon, ages 3–6 starters.", link: "#schedule" },
+    { type: "Schedule", title: "Water Safety — Mon & Wed 14:30–15:00", text: "Water safety class, Monday Wednesday, ages 4–12, all levels.", link: "#schedule" },
+    { type: "Schedule", title: "Beginners — Tue & Thu 15:00–15:45", text: "Beginners class, Tuesday Thursday afternoon, ages 5–10, level 1.", link: "#schedule" },
+    { type: "Schedule", title: "Intermediate — Mon, Wed & Fri 15:45–16:45", text: "Intermediate swimming, Monday Wednesday Friday, ages 8–14, level 2.", link: "#schedule" },
+    { type: "Schedule", title: "Advanced — Mon–Fri 16:45–18:00", text: "Advanced swimming, weekdays, ages 10–18, level 3.", link: "#schedule" },
+    { type: "Schedule", title: "Competitive Squad — Mon–Fri 05:30–07:00 & 18:00–19:30", text: "Competitive squad training, early morning and evening sessions, weekdays, by assessment.", link: "#schedule" },
+    { type: "Schedule", title: "Adult Lessons — Tue & Thu 18:00–18:45", text: "Adult swimming lessons, Tuesday Thursday evening, ages 18+, all levels.", link: "#schedule" },
+    { type: "Schedule", title: "Private Lessons — By appointment 07:00–19:00", text: "Private one-on-one lessons by appointment, all ages, flexible times.", link: "#schedule" },
+    { type: "Schedule", title: "Strength & Conditioning — Sat 08:00–09:00", text: "Saturday gym strength and conditioning session, under 18 squad swimmers, Annerie Kruger.", link: "#schedule" },
+    // General info
+    { type: "About", title: "About Plavani United Swimming School", text: "Mission vision values, best swim school South Africa, quality over volume, personalised coaching, water safety first, never give up, founded by professional swimmers USA Europe Asia Brazil.", link: "#about" },
+    { type: "Info", title: "Free Water Assessment", text: "New swimmers free 10–15 minute water assessment, meet the coaches, class placement, bring costume cap goggles.", link: "#schedule" },
+    { type: "Info", title: "Enrolment / Join Us", text: "Enrol now, join, register, sign up, enrolment form, swimmer name, parent guardian, programme, preferred day.", link: "#enrol" },
+    { type: "Info", title: "Why Choose Us", text: "Qualified coaches, safe learning environment, beginner friendly, competitive development, water safety, individual attention, children and adult programmes, mental preparation.", link: "#why-us" },
+    { type: "Info", title: "Gallery", text: "Photos, swimming lessons, training, competitions, galas, events, open water, pictures.", link: "#gallery" },
+    { type: "Contact", title: "Contact Details", text: "Address Pretoria Gauteng, phone 071 577 6726, email info@plavunited.co.za michelle brenda, operating hours, Facebook social media.", link: "#contact" },
+    // Rates
+    { type: "Rates", title: "Swim Coaching Fees", text: "Rates prices costs fees per month, Kids Learn to Swim R750, Beginners R750, Advance Intermediate R750, Elite R1050, monthly swim coaching.", link: "rates.html" },
+    { type: "Rates", title: "Conditioning Training Fees", text: "Rates prices gym strength conditioning, group sessions advance conditioning R250, senior sessions elite conditioning R350 per month, Annerie Kruger.", link: "rates.html" },
+    { type: "Rates", title: "Payment Details", text: "Banking details Nedbank, account number, branch code Menlyn Maine, how to pay fees, EFT payment.", link: "rates.html" },
+    // FAQs
+    { type: "FAQ", title: "What age can children start?", text: "Children start lessons from 3 years old, toddlers, water confidence through play.", link: "#faq" },
+    { type: "FAQ", title: "Do beginners need experience?", text: "No experience needed, zero experience, nervous first timers welcome, patient coaches.", link: "#faq" },
+    { type: "FAQ", title: "What should swimmers bring?", text: "Swimming costume, cap, goggles, towel, water bottle, sports clothing for gym.", link: "#faq" },
+    { type: "FAQ", title: "How do I register?", text: "Register via enrolment form or contact us, free water assessment with coaches.", link: "#faq" },
+    { type: "FAQ", title: "How much do lessons cost?", text: "Fees rates prices, swim coaching R750 per month, elite R1050, conditioning from R250, see rates page.", link: "#faq" },
+    { type: "FAQ", title: "How are swimmers placed into levels?", text: "Placement by free water assessment, water confidence, stroke technique, fitness, progress to next level.", link: "#faq" }
+  ];
+
+  const searchInput = $("#siteSearch");
+  const searchResults = $("#searchResults");
+
+  function escapeHTML(s) {
+    return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function highlight(text, terms) {
+    let safe = escapeHTML(text);
+    terms.forEach(t => {
+      if (!t) return;
+      const re = new RegExp("(" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
+      safe = safe.replace(re, "<mark>$1</mark>");
+    });
+    return safe;
+  }
+
+  function runSearch() {
+    const q = searchInput.value.trim().toLowerCase();
+    searchResults.innerHTML = "";
+    if (q.length < 2) return;
+
+    const terms = q.split(/\s+/).filter(Boolean);
+    const matches = searchIndex.filter(item => {
+      const hay = (item.title + " " + item.text + " " + item.type).toLowerCase();
+      return terms.every(t => hay.includes(t));
+    });
+
+    if (matches.length === 0) {
+      searchResults.innerHTML =
+        '<div class="no-results"><span class="emoji">🐬</span>' +
+        "<strong>No results found</strong><br>Sorry, we couldn't find anything matching “" +
+        escapeHTML(searchInput.value.trim()) +
+        "”. Try a different word like <em>beginners</em>, <em>squad</em> or <em>coach</em>.</div>";
+      return;
+    }
+
+    matches.slice(0, 10).forEach(item => {
+      const div = document.createElement("div");
+      div.className = "result-item";
+      div.innerHTML =
+        '<span class="r-type">' + escapeHTML(item.type) + "</span>" +
+        "<h4>" + highlight(item.title, terms) + "</h4>" +
+        "<p>" + highlight(item.text, terms) + "</p>" +
+        '<a href="' + item.link + '">Go to section →</a>';
+      searchResults.appendChild(div);
+    });
+  }
+
+  searchInput.addEventListener("input", runSearch);
+
+  /* ============ ENROLMENT FORM VALIDATION ============ */
+  const enrolForm = $("#enrolForm");
+  const formConfirm = $("#formConfirm");
+
+  function setError(id, msg) {
+    const field = $("#" + id);
+    const err = $("#err-" + id);
+    if (err) err.textContent = msg || "";
+    if (field) field.classList.toggle("invalid", Boolean(msg));
+    return !msg;
+  }
+
+  function validateForm() {
+    let ok = true;
+
+    const name = $("#fName").value.trim();
+    ok = setError("fName", name.length >= 2 ? "" : "Please enter the swimmer's full name.") && ok;
+
+    const ageVal = $("#fAge").value.trim();
+    const age = Number(ageVal);
+    ok = setError("fAge", ageVal !== "" && age >= 3 && age <= 99 ? "" : "Please enter an age between 3 and 99.") && ok;
+
+    // Guardian required for swimmers under 18
+    const guardian = $("#fGuardian").value.trim();
+    ok = setError("fGuardian", (ageVal !== "" && age < 18 && guardian.length < 2) ? "A parent/guardian name is required for swimmers under 18." : "") && ok;
+
+    const email = $("#fEmail").value.trim();
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+    ok = setError("fEmail", emailOk ? "" : "Please enter a valid email address.") && ok;
+
+    const phone = $("#fPhone").value.trim();
+    const phoneOk = /^[+()\-\s\d]{7,20}$/.test(phone);
+    ok = setError("fPhone", phoneOk ? "" : "Please enter a valid phone number (digits, spaces, + ( ) - ).") && ok;
+
+    ok = setError("fProgramme", $("#fProgramme").value ? "" : "Please choose a programme.") && ok;
+    ok = setError("fExperience", $("#fExperience").value ? "" : "Please select an experience level.") && ok;
+    ok = setError("fDay", $("#fDay").value ? "" : "Please choose a preferred training day.") && ok;
+
+    return ok;
+  }
+
+  enrolForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!validateForm()) {
+      const firstInvalid = $(".invalid", enrolForm);
+      if (firstInvalid) firstInvalid.focus();
+      return;
+    }
+    const name = $("#fName").value.trim().split(/\s+/)[0];
+    const programme = $("#fProgramme").value;
+    $("#confirmText").textContent =
+      "Thanks, " + name + "! Your request for the " + programme +
+      " programme has been received. We'll be in touch shortly to arrange your free water assessment — see you in the pool!";
+    enrolForm.style.display = "none";
+    formConfirm.classList.add("show");
+    formConfirm.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  // Clear a field's error as the user fixes it
+  ["fName", "fGuardian", "fAge", "fEmail", "fPhone", "fProgramme", "fExperience", "fDay"].forEach(id => {
+    const el = $("#" + id);
+    el.addEventListener("input", () => setError(id, ""));
+    el.addEventListener("change", () => setError(id, ""));
+  });
+
+})();
+</script>
+</body>
+</html>
